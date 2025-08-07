@@ -1,0 +1,54 @@
+<h2>{{ isEdit ? 'Edit Student' : 'Add Student' }}</h2>
+
+<div *ngIf="message" class="success">{{ message }}</div>
+<div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+  <label>
+    Name:
+    <input formControlName="name" />
+    <div class="error" *ngIf="form.get('name')?.touched && form.get('name')?.invalid">
+      Name is required.
+    </div>
+    <div class="error" *ngIf="serverErrors?.['Name']">
+      {{ serverErrors['Name'][0] }}
+    </div>
+  </label><br />
+
+  <label>
+    Email:
+    <input formControlName="email" />
+    <div class="error" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+      <div *ngIf="form.get('email')?.errors?.['required']">Email is required.</div>
+      <div *ngIf="form.get('email')?.errors?.['email']">Invalid email format.</div>
+    </div>
+    <div class="error" *ngIf="serverErrors?.['Email']">
+      {{ serverErrors['Email'][0] }}
+    </div>
+  </label><br />
+
+  <label>
+    Date of Birth:
+    <input type="date" formControlName="dateOfBirth" />
+    <div class="error" *ngIf="form.get('dateOfBirth')?.touched && form.get('dateOfBirth')?.invalid">
+      Date of birth is required.
+    </div>
+    <div class="error" *ngIf="serverErrors?.['DateOfBirth']">
+      {{ serverErrors['DateOfBirth'][0] }}
+    </div>
+  </label><br />
+
+  <label>
+    Grade:
+    <input formControlName="grade" />
+    <div class="error" *ngIf="form.get('grade')?.touched && form.get('grade')?.invalid">
+      Grade is required.
+    </div>
+    <div class="error" *ngIf="serverErrors?.['Grade']">
+      {{ serverErrors['Grade'][0] }}
+    </div>
+  </label><br />
+
+  <button type="submit" [disabled]="form.invalid">Submit</button>
+</form>
